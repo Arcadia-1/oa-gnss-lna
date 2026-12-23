@@ -9,10 +9,13 @@ A dual-band L1/L5 GNSS low-noise amplifier in the open IHP SG13G2 SiGe BiCMOS pr
 | Noise figure at 1.2 V | 0.75 dB | 0.75 dB |
 | Gain at 1.2 V | 16.4 dB | 16.4 dB |
 | Input / output return loss at 1.2 V | 4.7 / 9.1 dB | 5.0 / 9.7 dB |
+| Input 1 dB compression at 1.2 V | −16.9 dBm | −16.4 dBm |
+| Input 1 dB compression at 1.8 V | −13.0 dBm | −12.9 dBm |
+| Input 1 dB compression at 2.8 V | −9.2 dBm | −9.3 dBm |
 
 The chip measures 0.221 mm² with its seal ring. It is DRC clean and LVS matched, and works at all 120 simulated corners and in all 200 Monte Carlo samples. **It has not been fabricated.** The noise figures include the external inductor.
 
-The [design report](docs/design-report.pdf) covers the circuit, the layout, the package and board, all results and the known limitations. The PDF still describes the previous revision. The version for this layout, with the compression points, follows shortly.
+The [design report](docs/design-report.pdf) covers the circuit, the layout, the package and board, all results and the known limitations. It derives the input match with the bond wire and the package capacitance.
 
 ## Use
 
