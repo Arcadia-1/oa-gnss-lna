@@ -1,0 +1,41 @@
+* DFN-8 package (2 x 2 mm, exposed pad) on a four-layer FR-4 board, extracted from its geometry at 1.6 GHz.
+* Board side: ant (50-ohm line to the external inductor), out, vdd (stiff at the bypass capacitor), on.
+* Chip side: rfin, rfout, vcc, en, vss.  Every loop inductance includes its return through the common ground.
+.subckt board ant out vdd on  rfin rfout vcc en vss  lext=12n rext=2
+* external inductor on its two component lands
+Cant ant 0 96f
+Lext ant x1 {lext}
+Rext x1 land {rext} tc1=2e-3
+Cext ant land 45f
+Cland land 0 96f
+* board copper from the component to the lead
+Lb1 land pin1 0.188n
+Lb2 on pin2 0.077n
+Lb3 out pin3 0.132n
+Rb4 vdd x2 15m
+Lb4 x2 pin4 0.517n
+* leads
+Cp1 pin1 0 125f
+Cp2 pin2 0 166f
+Cp3 pin3 0 188f
+Cp4 pin4 0 232f
+C13 pin1 pin3 0.85f
+C12 pin1 pin2 5.0f
+C34 pin3 pin4 5.0f
+* leads and bond wires
+Lrfin pin1 w1 0.942n
+Rrfin w1 rfin 0.158
+Len pin2 w2 1.178n
+Ren w2 en 0.185
+Lrfout pin3 w3 0.942n
+Rrfout w3 rfout 0.157
+Lvcc pin4 w4 1.178n
+Rvcc w4 vcc 0.186
+K12 Lrfin Len 0.1462
+K13 Lrfin Lrfout 0.0566
+K14 Lrfin Lvcc 0.0663
+K23 Len Lrfout 0.0663
+K24 Len Lvcc 0.0983
+K34 Lrfout Lvcc 0.1461
+Rgnd vss 0 23m
+.ends board

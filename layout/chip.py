@@ -9,6 +9,7 @@ import pya
 
 sys.path.insert(0, "layout")
 from coils import CX, CY, LX, LY, octagon
+from ground import RF, RF_LOW
 
 OX = OY = 51.4
 WC, HC = 352.0, 383.0
@@ -64,31 +65,12 @@ def bx(x1, y1, x2, y2):
 
 
 coils = disc(CX, CY, 81) + disc(LX, LY, 47)
-tap = bx(86.5, 26, 96.5, 85)  # dc-feedback tap of the base feed: a few fF here cost 0.01 dB of noise figure
-rf = (
-    tap
-    + bx(1.2, 97, 92, 200)
-    + bx(262, 97, 350.8, 200)
-    + bx(3, 80, 150, 107)
-    + bx(70, 100, 150, 166)
-    + bx(150, 84, 200, 188)
-    + bx(162, 180, 230, 217)
-    + bx(218, 146, 280, 190)
-)
+rf = sum((bx(*b) for b in RF), pya.Region())
 nf = (coils + rf).merged()
 top.shapes(L(160, 0)).insert(nf)
 for a in (1, 5):
     top.shapes(L(a, 23)).insert(coils.merged())
-lo = (
-    tap
-    + bx(1.2, 97, 92, 200)
-    + bx(262, 97, 350.8, 200)
-    + bx(3, 78, 98, 110)
-    + bx(92, 98, 152, 168)
-    + bx(150, 84, 200, 188)
-    + bx(162, 180, 230, 217)
-    + bx(218, 144, 280, 190)
-)
+lo = sum((bx(*b) for b in RF_LOW), pya.Region())
 for q in (1, 2):  # no M2 and M1 fill under the RF pads, C_blk, the HBTs and the resonator capacitors
     top.shapes(L(160, q)).insert(lo.merged())
 XL, XR, PY = 44.2, 307.8, (44.2, 142.4, 240.6, 338.8)

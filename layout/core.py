@@ -10,11 +10,12 @@ import pya
 sys.path.insert(0, "layout")
 from coils import CX, CY, E1L, E2L, LX, LY, WT1, WT2, emitter_coil, load_coils, octagon, stacked, strap_vias
 from draw import Draw
+from ground import ground_mesh
 
 d = Draw("oa_gnss_lna")
 r, st, via = d.r, d.stack, d.via
 
-SX, ST, SS, SO = 7.06, 20.84, 23.80, 39.36  # sides of the MIM capacitors C_x, C_t, C_s, C_o
+ST, SS, SO = 19.91, 21.21, 37.81  # sides of the MIM capacitors C_t, C_s, C_o
 
 # ---------------------------------------------------------------------- pads, 60 um openings on a 98.2 um pitch
 XL, XR, HP = 44.2, 307.8, 32.1
@@ -135,8 +136,6 @@ for m in ("M3", "M4", "M5"):
 for y in yr[:3]:
     for v in ("V3", "V4"):
         via(v, E1, y - 0.785, E2, y + 0.77)
-d.mim(XQ + 1.1, yr[0] - 1.4, SX, SX)
-r("TM1", BX1, yr[0] - 0.8, XQ + 2.5, yr[0] - 2.0 + SX)
 # emitter coil
 le = emitter_coil()
 LE0, LE1 = 7.5, 5.0
@@ -189,6 +188,11 @@ via("TV1", 200.2, ya, 203.7, ya + 4.4, enc=0.43)
 r("M3", XG, 200.8, XR - HP + 4, 212.5)
 r("M4", 229, 200.8, XR - HP + 4, 212.5)
 via("V3", 229.5, 202, PR - 1, 212)
+for m in ("M1", "M2"):
+    r(m, XG, 200.8, XR - HP + 4, 212.5)
+for x in (XG + 0.5, XR - HP - 8):
+    for v in ("V1", "V2"):
+        via(v, x, 201.4, x + 11, 211.9)
 for m in ("M3", "M4", "M5"):
     r(m, XG, 97, XG + WT2, 188)
 for v in ("V3", "V4"):
@@ -883,5 +887,9 @@ with d.sub("IND_LE"):
     mark(IE, [((LX - 9, yt - hw, LX - 8, yt + hw), "LA"), ((LX - 4, yb - hw, LX - 3, yb + hw), "LB")], "inductor2_LE")
 d.shapes("PWB").insert(ring(CX, CY, 72) - rbox(XG + 2, CY - 80, XG + 4, CY - 20))
 d.shapes("PWB").insert(ring(LX, LY, 41))
+
+# ---------------------------------------------------------------------- ground mesh in the free areas, tied to the VSS ring
+vss = pya.Region([pya.DPolygon([pya.DPoint(*p) for p in q]).to_itype(d.ly.dbu) for q in (LEFT, RIGHT)])
+ground_mesh(d, (vss + rbox(5, RI, XI - 4, 2.0)).merged(), [(x, y) for x in (XL, XR) for y in PY], 1, 2, XI, YI)
 
 d.write(out)

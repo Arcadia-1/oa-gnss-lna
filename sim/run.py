@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gain, noise figure and matching of the extracted LNA on a 50-ohm board.
+"""Gain, noise figure and matching of the extracted LNA in its package on a 50-ohm board.
 
 Needs ngspice with OSDI and the IHP SG13G2 models at $PDK_ROOT/$PDK.
 """
@@ -14,7 +14,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FAST = HERE / "lna_c.spice"  # extracted capacitance only
 FULL = HERE / "lna_rc.spice"  # extracted resistance and capacitance
-BANDS = {"L1": (1.57542e9, 15e-9), "L5": (1.17645e9, 27e-9)}  # carrier, external inductor
+BOARD = HERE / "board.spice"  # package, board and external inductor
+BANDS = {"L1": (1.57542e9, 12e-9), "L5": (1.17645e9, 22e-9)}  # carrier, external inductor
 CORNERS = {
     "tt": ("hbt_typ", "mos_tt", "res_typ", "cap_typ", "dio_tt"),
     "ss": ("hbt_wcs", "mos_ss", "res_wcs", "cap_wcs", "dio_ss"),
@@ -26,9 +27,9 @@ NUM = r"([-+\d.eE]+)"
 
 
 def board(band, dut, solver, start, control, vcc, temp, corner):
-    """Source, external inductor (Q = 60 at 1.5 GHz), bond wires (Q = 60), LNA and load."""
+    """Source, board with the external inductor (Q = 60 at 1.5 GHz), package, LNA and load."""
     f, lext = BANDS[band]
-    w = 2 * math.pi * f
+    rext = 2 * math.pi * f * lext / (60 * math.sqrt(f / 1.5e9))
     hbt, mos, res, cap, dio = CORNERS[corner]
     return f"""OA-GNSS-LNA evaluation board, {band}
 .lib cornerHBT.lib {hbt}
@@ -39,26 +40,17 @@ def board(band, dut, solver, start, control, vcc, temp, corner):
 .lib cornerDIO.lib {dio}
 .include sg13g2_esd.lib
 .include {dut}
+.include {BOARD}
 .temp {temp}
 .option gmin=1e-13 itl1=500 {solver[0]}
 Vp1 s0 0 dc 0 ac 1
 Rs s0 s 50
-Lext s s1 {lext}
-Rext s1 p1 {w * lext / (60 * math.sqrt(f / 1.5e9)):.4g} tc1=2e-3
-Cext s p1 45f
-Lin p1 p2 0.6n
-Rin p2 rfin {w * 0.6e-9 / 60:.4g}
-Xdut rfin rfout vcc en vss oa_gnss_lna
-Lout rfout q1 0.6n
-Rout q1 o {w * 0.6e-9 / 60:.4g}
+Xboard s o vdd en rfin rfout vcc eni vss board lext={lext} rext={rext:.4g}
+Xdut rfin rfout vcc eni vss oa_gnss_lna
 Rl o o0 50
 Vp2 o0 0 dc 0 ac 0
-Vcc v0 0 {vcc}
-Lvcc v0 v1 0.8n
-Rvcc v1 vcc {0.05 + w * 0.8e-9 / 60:.4g}
+Vcc vdd 0 {vcc}
 Ven en 0 {vcc}
-Lgnd vss g1 0.2n
-Rgnd g1 0 {0.02 + w * 0.2e-9 / 60:.4g}
 {start}
 .control
 set numdgt=8

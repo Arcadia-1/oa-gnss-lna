@@ -7,10 +7,9 @@ QQ1_2 c1 b e VSS npn13G2 we=70n le=900n Nx=10 Ny=1 m=1
 QQ2 c2 bc c1 VSS npn13G2v we=120n le=5000n Nx=8 Ny=1 m=1
 CCblk1 RFIN b cap_cmim w=86u l=23.6u m=1
 CCblk2 RFIN b cap_cmim w=50u l=62u m=1
-CCx b e cap_cmim w=7.06u l=7.06u m=1
-CCt VCC c2 cap_cmim w=20.84u l=20.84u m=1
-CCs s2 VSS cap_cmim w=23.8u l=23.8u m=1
-CCo s2 RFOUT cap_cmim w=39.36u l=39.36u m=1
+CCt VCC c2 cap_cmim w=19.91u l=19.91u m=1
+CCs s2 VSS cap_cmim w=21.21u l=21.21u m=1
+CCo s2 RFOUT cap_cmim w=37.81u l=37.81u m=1
 CCcas bc VSS cap_cmim w=56.4u l=45.4u m=1
 CCxn x VSS cap_cmim w=33u l=50.4u m=1
 CCff x br cap_cmim w=8.04u l=8.04u m=1
