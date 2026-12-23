@@ -17,6 +17,14 @@ The chip measures 0.221 mm² with its seal ring. It is DRC clean and LVS matched
 
 The [design report](docs/design-report.pdf) covers the circuit, the layout, all results and the known limitations.
 
+## Use
+
+RFIN needs a series inductor, 15 nH for L1 or 27 nH for L5. Without it the input is not matched: S11 is about −0.5 dB and the gain is 8 to 10 dB lower. Keep the supply between 1.1 and 2.8 V, and tie EN to VCC to turn the chip on. RFIN and RFOUT have on-chip DC blocks.
+
+Simulate the extracted netlists in [`sim/`](sim), not the schematic. The layout adds about 0.27 pF at the input and the coils have loss. A schematic with ideal coils lacks both, so its match comes out wrong.
+
+The simulations include the extracted wiring, coils from 3D EM simulation, assumed bond wires and the losses of the external inductor. They do not yet include package leads, coupling between bond wires, board traces, vias and the supply decoupling network.
+
 ## Circuit
 
 ![Transistor-level schematic](docs/schematic.png)
