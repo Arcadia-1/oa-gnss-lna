@@ -1,0 +1,104 @@
+* OA-GNSS-LNA, IHP SG13G2. Coils are named by the PDK inductor device, their values come from EM simulation.
+.SUBCKT oa_gnss_lna_top RFIN RFOUT VCC EN VSS
+* RF core: common-emitter Q1, high-voltage cascode Q2
+QQ1_0 c1 b e VSS npn13G2 we=70n le=900n Nx=10 Ny=1 m=1
+QQ1_1 c1 b e VSS npn13G2 we=70n le=900n Nx=10 Ny=1 m=1
+QQ1_2 c1 b e VSS npn13G2 we=70n le=900n Nx=10 Ny=1 m=1
+QQ2 c2 bc c1 VSS npn13G2v we=120n le=5000n Nx=8 Ny=1 m=1
+CCblk1 RFIN b cap_cmim w=86u l=23.6u m=1
+CCblk2 RFIN b cap_cmim w=50u l=62u m=1
+CCx b e cap_cmim w=7.06u l=7.06u m=1
+CCt VCC c2 cap_cmim w=20.84u l=20.84u m=1
+CCs s2 VSS cap_cmim w=23.8u l=23.8u m=1
+CCo s2 RFOUT cap_cmim w=39.36u l=39.36u m=1
+CCcas bc VSS cap_cmim w=56.4u l=45.4u m=1
+CCxn x VSS cap_cmim w=33u l=50.4u m=1
+CCff x br cap_cmim w=8.04u l=8.04u m=1
+LL1 c2 VCC VSS inductor w=2.199u s=2.079u d=148.462u nr_r=1
+LL2 s2 VSS VSS inductor w=4.193u s=2.114u d=96.814u nr_r=1
+LLE e VSS VSS inductor w=4.193u s=2.114u d=73.294u nr_r=1
+* regulated supply vf of the cascode base and the followers
+RRiso vf bc VSS rsil w=1u l=12u b=0 ps=0 m=1
+MMP7 vf g7 VCC VCC sg13_hv_pmos w=150u l=0.45u ng=20 m=2
+MMR0 nn br vs1 vs1 sg13_lv_pmos w=10u l=0.5u ng=2 m=1
+MMR1 nn nn VSS VSS sg13_hv_nmos w=2u l=1u ng=1 m=1
+MMR2 pm nn VSS VSS sg13_hv_nmos w=2u l=1u ng=1 m=1
+MMR3 pm pm VCC VCC sg13_hv_pmos w=4u l=1u ng=1 m=1
+MMR4 g7 pm VCC VCC sg13_hv_pmos w=4u l=1u ng=1 m=1
+MMR5 sg en2 VSS VSS sg13_hv_nmos w=1u l=0.45u ng=1 m=1
+MMR6 g7 en2 VCC VCC sg13_hv_pmos w=1u l=0.45u ng=1 m=1
+MMc2 pg vf nb VSS sg13_hv_nmos w=20u l=0.45u ng=4 m=1
+RRx_0 vf rx0 VSS rhigh w=0.5u l=13u b=0 ps=0 m=1
+RRx_1 rx0 vs1 VSS rhigh w=0.5u l=13u b=0 ps=0 m=1
+RRz g7 zm VSS rhigh w=0.5u l=11u b=0 ps=0 m=1
+RRdn_0 g7 rdn0 VSS rhigh w=0.5u l=28u b=0 ps=0 m=1
+RRdn_1 rdn0 rdn1 VSS rhigh w=0.5u l=28u b=0 ps=0 m=1
+RRdn_2 rdn1 rdn2 VSS rhigh w=0.5u l=28u b=0 ps=0 m=1
+RRdn_3 rdn2 rdn3 VSS rhigh w=0.5u l=28u b=0 ps=0 m=1
+RRdn_4 rdn3 rdn4 VSS rhigh w=0.5u l=28u b=0 ps=0 m=1
+RRdn_5 rdn4 rdn5 VSS rhigh w=0.5u l=28u b=0 ps=0 m=1
+RRdn_6 rdn5 sg VSS rhigh w=0.5u l=28u b=0 ps=0 m=1
+CCm vf zm cap_cmim w=12.8u l=34u m=1
+* PTAT / replica bias, adaptive base feed (followers in isolated p-wells)
+MMP1 x pg VCC VCC sg13_hv_pmos w=72u l=0.6u ng=8 m=1
+MMP2 pg pg VCC VCC sg13_hv_pmos w=72u l=0.6u ng=8 m=1
+QQa x br VSS VSS npn13G2 we=70n le=900n Nx=1 Ny=1 m=1
+QQb nb br re VSS npn13G2 we=70n le=900n Nx=8 Ny=1 m=1
+QQs sn bs VSS VSS npn13G2 we=70n le=900n Nx=1 Ny=1 m=1
+RRptat re VSS VSS rppd w=2u l=17.5u b=0 ps=0 m=1
+MMf0 vf x br br sg13_lv_nmos w=1u l=1u ng=1 m=1
+MMf1 vf x b b sg13_lv_nmos w=15u l=1u ng=15 m=1
+RRb1_0 x m VSS rhigh w=0.5u l=44.45u b=0 ps=0 m=1
+RRb1_1 m b VSS rhigh w=0.5u l=6.79u b=0 ps=0 m=1
+RRb0_0 x rb0 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_1 rb0 rb1 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_2 rb1 rb2 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_3 rb2 rb3 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_4 rb3 rb4 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_5 rb4 rb5 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_6 rb5 rb6 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_7 rb6 rb7 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_8 rb7 rb8 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_9 rb8 rb9 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_10 rb9 rb10 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_11 rb10 rb11 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_12 rb11 rb12 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_13 rb12 rb13 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRb0_14 rb13 br VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRc m rb12 VSS rhigh w=0.5u l=43.5u b=0 ps=0 m=1
+* enable, start-up
+RRen EN eni VSS rppd w=1u l=4u b=0 ps=0 m=1
+RRs_0 x rs0 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRs_1 rs0 rs1 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRs_2 rs1 bs VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRpd_0 eni rp0 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRpd_1 rp0 rp1 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRpd_2 rp1 rp2 VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+RRpd_3 rp2 VSS VSS rhigh w=0.5u l=51.35u b=0 ps=0 m=1
+MMN1 enb eni VSS VSS sg13_hv_nmos w=3u l=0.45u ng=1 m=1
+MMP3 enb eni VCC VCC sg13_hv_pmos w=0.5u l=2u ng=1 m=1
+MMN2 en2 enb VSS VSS sg13_hv_nmos w=0.5u l=0.45u ng=1 m=1
+MMP4 en2 enb VCC VCC sg13_hv_pmos w=1u l=0.45u ng=1 m=1
+MMP5 pg en2 VCC VCC sg13_hv_pmos w=1u l=0.45u ng=1 m=1
+MMN3 x enb VSS VSS sg13_hv_nmos w=1u l=0.45u ng=1 m=1
+MMP6 sn enb VCC VCC sg13_hv_pmos w=0.5u l=2u ng=1 m=1
+MMS pg sn VSS VSS sg13_hv_nmos w=0.5u l=1u ng=1 m=1
+MMN5 sn enb VSS VSS sg13_hv_nmos w=0.3u l=0.45u ng=1 m=1
+* decoupling
+CCd0 vd1 VSS cap_cmim w=42.2u l=40u m=1
+CCd1 vd1 VSS cap_cmim w=42.2u l=40u m=1
+CCd2 vd1 VSS cap_cmim w=42.2u l=40u m=1
+MMdec1 VSS vd1 VSS VSS sg13_hv_nmos w=140u l=2.5u ng=14 m=12
+MMdec2 VSS vd2 VSS VSS sg13_hv_nmos w=140u l=2.5u ng=14 m=4
+RRd1 VCC vd1 VSS rsil w=14u l=4u b=0 ps=0 m=1
+RRd2 VCC vd2 VSS rsil w=4u l=5u b=0 ps=0 m=1
+* ESD
+DDp_RFIN VCC RFIN VSS diodevdd_2kv m=1
+DDn_RFIN VCC RFIN VSS diodevss_2kv m=1
+DDp_RFOUT VCC RFOUT VSS diodevdd_2kv m=1
+DDn_RFOUT VCC RFOUT VSS diodevss_2kv m=1
+DDp_EN VCC EN VSS diodevdd_2kv m=1
+DDn_EN VCC EN VSS diodevss_2kv m=1
+DDcl0 VCC VSS nmoscl_2 m=1
+DDcl1 VCC VSS nmoscl_2 m=1
+.ENDS

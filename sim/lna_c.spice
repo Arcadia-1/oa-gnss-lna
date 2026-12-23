@@ -1,0 +1,476 @@
+* OA-GNSS-LNA after layout: devices and extracted capacitance
+.subckt oa_gnss_lna rfin rfout vcc en vss
+X1 vcc c2 cap_cmim w=2.084e-05 l=2.084e-05
+X2 bc vss cap_cmim w=5.64e-05 l=4.54e-05
+X3 vf zm cap_cmim w=1.28e-05 l=3.4e-05
+X4 vd1 vss cap_cmim w=4.22e-05 l=4e-05
+X5 vd1 vss cap_cmim w=4.22e-05 l=4e-05
+X6 vd1 vss cap_cmim w=4.22e-05 l=4e-05
+X7 rfin b cap_cmim w=8.6e-05 l=2.36e-05
+X8 s2 rfout cap_cmim w=3.936e-05 l=3.936e-05
+X9 x br cap_cmim w=8.04e-06 l=8.04e-06
+X10 s2 vss cap_cmim w=2.38e-05 l=2.38e-05
+X11 x vss cap_cmim w=3.3e-05 l=5.04e-05
+X12 rfin b cap_cmim w=5e-05 l=6.2e-05
+X13 b e cap_cmim w=7.06e-06 l=7.06e-06
+X17 zm g7 vss rhigh w=5e-07 l=1.1e-05 ps=0 b=0
+X18 n55 g7 vss rhigh w=5e-07 l=2.8e-05 ps=0 b=0
+X19 n55 n72 vss rhigh w=5e-07 l=2.8e-05 ps=0 b=0
+X20 n56 n72 vss rhigh w=5e-07 l=2.8e-05 ps=0 b=0
+X21 n56 n73 vss rhigh w=5e-07 l=2.8e-05 ps=0 b=0
+X22 n57 n73 vss rhigh w=5e-07 l=2.8e-05 ps=0 b=0
+X23 n57 n74 vss rhigh w=5e-07 l=2.8e-05 ps=0 b=0
+X24 sg n74 vss rhigh w=5e-07 l=2.8e-05 ps=0 b=0
+X25 vd1 vcc vss rsil w=1.4e-05 l=4e-06
+X26 pm pm vcc vcc sg13_hv_pmos w=4e-06 l=1e-06 as=1.36e-12 ad=1.36e-12 ng=1
+X27 g7 pm vcc vcc sg13_hv_pmos w=4e-06 l=1e-06 as=1.36e-12 ad=1.36e-12 ng=1
+X28 en2 enb vss vss sg13_hv_nmos w=5e-07 l=4.5e-07 as=1.7e-13 ad=1.7e-13 ng=1
+X29 sn enb vss vss sg13_hv_nmos w=3e-07 l=4.5e-07 as=1.02e-13 ad=1.02e-13 ng=1
+X30 pg sn vss vss sg13_hv_nmos w=5e-07 l=1e-06 as=1.7e-13 ad=1.7e-13 ng=1
+X31 x br vss vss npn13G2 le=9e-07 we=7e-08 Nx=1
+X32 sn bs vss vss npn13G2 le=9e-07 we=7e-08 Nx=1
+X33 nb br re vss npn13G2 le=9e-07 we=7e-08 Nx=8
+X34 vd2 vcc vss rsil w=4e-06 l=5e-06
+X259 nb vf pg vss sg13_hv_nmos w=5e-06 l=4.5e-07 as=9.5e-13 ad=1.325e-12 ng=1 m=4
+X263 vss enb x vss sg13_hv_nmos w=1e-06 l=4.5e-07 as=3.4e-13 ad=3.4e-13 ng=1
+X264 sg en2 vss vss sg13_hv_nmos w=1e-06 l=4.5e-07 as=3.4e-13 ad=3.4e-13 ng=1
+X265 nn nn vss vss sg13_hv_nmos w=2e-06 l=1e-06 as=6.8e-13 ad=6.8e-13 ng=1
+X266 pm nn vss vss sg13_hv_nmos w=2e-06 l=1e-06 as=6.8e-13 ad=6.8e-13 ng=1
+X267 nn br vs1 vs1 sg13_lv_pmos w=5e-06 l=5e-07 as=1.7e-12 ad=9.5e-13 ng=1 m=2
+X269_0 n5 x269s1 vss rhigh w=5e-07 l=7.16u ps=0 b=0
+X269_1 x269s1 x269s2 vss rhigh w=5e-07 l=7.16u ps=0 b=0
+X269_2 x269s2 x269s3 vss rhigh w=5e-07 l=7.16u ps=0 b=0
+X269_3 x269s3 x269s4 vss rhigh w=5e-07 l=7.16u ps=0 b=0
+X269_4 x269s4 x269s5 vss rhigh w=5e-07 l=7.16u ps=0 b=0
+X269_5 x269s5 n23 vss rhigh w=5e-07 l=7.16u ps=0 b=0
+X270_0 n23 x270s1 vss rhigh w=5e-07 l=2.19133u ps=0 b=0
+X270_1 x270s1 x270s2 vss rhigh w=5e-07 l=2.19133u ps=0 b=0
+X270_2 x270s2 b vss rhigh w=5e-07 l=2.19133u ps=0 b=0
+X271_0 x x271s1 vss rhigh w=5e-07 l=7.31833u ps=0 b=0
+X271_1 x271s1 x271s2 vss rhigh w=5e-07 l=7.31833u ps=0 b=0
+X271_2 x271s2 x271s3 vss rhigh w=5e-07 l=7.31833u ps=0 b=0
+X271_3 x271s3 x271s4 vss rhigh w=5e-07 l=7.31833u ps=0 b=0
+X271_4 x271s4 x271s5 vss rhigh w=5e-07 l=7.31833u ps=0 b=0
+X271_5 x271s5 n23 vss rhigh w=5e-07 l=7.31833u ps=0 b=0
+X272 x n25 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X273 x n31 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X274 n12 n5 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X275 n11 n5 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X276 n6 n25 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X277 n6 n26 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X278 n7 n26 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X279 n7 n27 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X280 n8 n27 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X281 n8 n28 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X282 n9 n28 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X283 n9 n29 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X284 n10 n29 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X285 n10 n30 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X286 n11 n30 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X287 n12 br vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X288 n13 n31 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X289 n13 bs vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X290 n14 eni vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X291 n14 n33 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X292 n15 n33 vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X293 n15 vss vss rhigh w=5e-07 l=5.135e-05 ps=0 b=0
+X294 br x vf br sg13_lv_nmos w=1e-06 l=1e-06 as=3.4e-13 ad=3.4e-13 ng=1
+X295 b x vf b sg13_lv_nmos w=1e-06 l=1e-06 as=2e-13 ad=2e-13 ng=1 m=15
+X310 bc vf vss rsil w=1e-06 l=1.2e-05
+X311 en eni vss rppd w=1e-06 l=4e-06 ps=0 b=0
+X312 vss re vss rppd w=2e-06 l=1.75e-05 ps=0 b=0
+X313 sn enb vcc vcc sg13_hv_pmos w=5e-07 l=2e-06 as=1.7e-13 ad=1.7e-13 ng=1
+X314 enb eni vcc vcc sg13_hv_pmos w=5e-07 l=2e-06 as=1.7e-13 ad=1.7e-13 ng=1
+X315 pg en2 vcc vcc sg13_hv_pmos w=1e-06 l=4.5e-07 as=3.4e-13 ad=3.4e-13 ng=1
+X316 g7 en2 vcc vcc sg13_hv_pmos w=1e-06 l=4.5e-07 as=3.4e-13 ad=3.4e-13 ng=1
+X317 en2 enb vcc vcc sg13_hv_pmos w=1e-06 l=4.5e-07 as=3.4e-13 ad=3.4e-13 ng=1
+X318 enb eni vss vss sg13_hv_nmos w=3e-06 l=4.5e-07 as=1.02e-12 ad=1.02e-12 ng=1
+X319 vcc vss nmoscl_2 
+X320 vcc vss nmoscl_2 
+X321 vcc rfin vss diodevss_2kv 
+X322 vcc en vss diodevss_2kv 
+X323 vcc rfout vss diodevss_2kv 
+X324 vcc rfin vss diodevdd_2kv 
+X325 vcc en vss diodevdd_2kv 
+X326 vcc rfout vss diodevdd_2kv 
+X327 n64 vf vss rhigh w=5e-07 l=1.3e-05 ps=0 b=0
+X328 n64 vs1 vss rhigh w=5e-07 l=1.3e-05 ps=0 b=0
+X329 vcc g7 vf vcc sg13_hv_pmos w=7.5e-06 l=4.5e-07 as=1.425e-12 ad=1.537e-12 ng=1 m=40
+X369 vcc pg x vcc sg13_hv_pmos w=9e-06 l=6e-07 as=1.71e-12 ad=2.047e-12 ng=1 m=8
+X377 pg pg vcc vcc sg13_hv_pmos w=9e-06 l=6e-07 as=2.047e-12 ad=1.71e-12 ng=1 m=8
+X385 c2 bc c1 vss npn13G2v le=5e-06 we=1.2e-07 Nx=8
+X386 c1 b e vss npn13G2 le=9e-07 we=7e-08 Nx=10
+X387 c1 b e vss npn13G2 le=9e-07 we=7e-08 Nx=10
+X388 c1 b e vss npn13G2 le=9e-07 we=7e-08 Nx=10
+Cext_1 n10 n11 0.0122214f
+Cext_2 n10 x 0.00694166f
+Cext_3 n10 n9 0.0122214f
+Cext_4 n10 vss 0.385232f
+Cext_5 n11 n12 0.0122214f
+Cext_6 n11 x 0.00811505f
+Cext_7 n11 vss 0.385232f
+Cext_8 n12 x 0.0277562f
+Cext_9 n12 vss 0.382477f
+Cext_10 n13 n14 0.0122214f
+Cext_11 n13 x 0.0241262f
+Cext_12 n13 vss 0.384144f
+Cext_13 n14 n15 0.0122214f
+Cext_14 n14 x 0.00809402f
+Cext_15 n14 vss 0.385232f
+Cext_16 n15 x 0.0049904f
+Cext_17 n15 vss 0.395704f
+Cext_18 vd1 c2 0.00756549f
+Cext_19 vd1 s2 1.50552f
+Cext_20 vd1 rfout 16.5916f
+Cext_21 vd1 vcc 4.38796f
+Cext_22 vd1 vss 485.889f
+Cext_23 n23 b 0.00279475f
+Cext_24 n23 x 0.00170733f
+Cext_25 n23 n5 0.0315265f
+Cext_26 n23 vss 0.618402f
+Cext_27 b n25 0.0216563f
+Cext_28 b n26 0.0104627f
+Cext_29 b n27 0.00965309f
+Cext_30 b n28 0.00905476f
+Cext_31 b n29 0.00832044f
+Cext_32 b x 12.056f
+Cext_33 b n30 0.00832044f
+Cext_34 b n31 0.000634862f
+Cext_35 b bs 3.11283f
+Cext_36 b br 4.10846f
+Cext_37 b e 21.8619f
+Cext_38 b eni 3.63087f
+Cext_39 b c1 2.12959f
+Cext_40 b vd2 22.2313f
+Cext_41 b n5 0.229809f
+Cext_42 b bc 0.723943f
+Cext_43 b vf 5.5679f
+Cext_44 b sn 0.000582943f
+Cext_45 b enb 0.000496658f
+Cext_46 b rfin 14.5508f
+Cext_47 b vcc 4.88981f
+Cext_48 b vss 87.6498f
+Cext_49 n25 n26 0.0122214f
+Cext_50 n25 x 0.00227749f
+Cext_51 n25 n5 0.0121136f
+Cext_52 n25 vcc 0.00544435f
+Cext_53 n25 vss 0.376476f
+Cext_54 n26 n27 0.0122214f
+Cext_55 n26 x 0.00349108f
+Cext_56 n26 n5 0.0119437f
+Cext_57 n26 vcc 0.00475626f
+Cext_58 n26 vss 0.37642f
+Cext_59 n27 n28 0.0122214f
+Cext_60 n27 x 0.0040994f
+Cext_61 n27 n5 0.0120112f
+Cext_62 n27 vcc 0.00491316f
+Cext_63 n27 vss 0.376501f
+Cext_64 n28 n29 0.0122214f
+Cext_65 n28 x 0.0116563f
+Cext_66 n28 n5 0.0120112f
+Cext_67 n28 vcc 0.00491316f
+Cext_68 n28 vss 0.376501f
+Cext_69 n29 x 0.0116563f
+Cext_70 n29 n30 0.0122214f
+Cext_71 n29 n5 0.0120112f
+Cext_72 n29 vcc 0.00491316f
+Cext_73 n29 vss 0.376501f
+Cext_74 x n30 0.00468048f
+Cext_75 x n31 0.00618098f
+Cext_76 x bs 0.250267f
+Cext_77 x n33 0.000515653f
+Cext_78 x br 2.10921f
+Cext_79 x eni 0.138136f
+Cext_80 x vd2 2.95563f
+Cext_81 x n5 0.299543f
+Cext_82 x bc 0.00640613f
+Cext_83 x en2 0.172938f
+Cext_84 x n6 0.0219573f
+Cext_85 x nb 0.241562f
+Cext_86 x vf 2.70221f
+Cext_87 x n7 0.00807298f
+Cext_88 x n8 0.00690833f
+Cext_89 x re 0.310427f
+Cext_90 x sn 0.548626f
+Cext_91 x enb 0.504602f
+Cext_92 x pg 4.96417f
+Cext_93 x n9 0.00455361f
+Cext_94 x rfin 0.0264635f
+Cext_95 x vcc 5.87233f
+Cext_96 x vss 29.1079f
+Cext_97 n30 n5 0.0242326f
+Cext_98 n30 vcc 0.00491316f
+Cext_99 n30 vss 0.376501f
+Cext_100 n31 bs 0.0230106f
+Cext_101 n31 br 0.0321968f
+Cext_102 n31 eni 0.000126125f
+Cext_103 n31 vcc 0.00573108f
+Cext_104 n31 vss 0.376056f
+Cext_105 bs n33 0.00240494f
+Cext_106 bs br 2.02886f
+Cext_107 bs eni 1.29941f
+Cext_108 bs vd2 1.88569f
+Cext_109 bs n5 0.00425933f
+Cext_110 bs bc 0.00640613f
+Cext_111 bs nb 0.57416f
+Cext_112 bs vf 1.50791f
+Cext_113 bs re 0.00182251f
+Cext_114 bs sn 0.238921f
+Cext_115 bs enb 0.0706164f
+Cext_116 bs pg 0.00269846f
+Cext_117 bs rfin 0.0211399f
+Cext_118 bs vcc 0.201203f
+Cext_119 bs vss 6.04834f
+Cext_120 n33 br 0.0232604f
+Cext_121 n33 eni 0.0748069f
+Cext_122 n33 vcc 0.00290957f
+Cext_123 n33 vss 0.38299f
+Cext_124 br eni 0.782241f
+Cext_125 br vd2 2.53276f
+Cext_126 br n5 0.0499292f
+Cext_127 br bc 0.0468801f
+Cext_128 br c2 0.0318468f
+Cext_129 br en2 3.26277f
+Cext_130 br nb 4.54725f
+Cext_131 br vf 1.81554f
+Cext_132 br nn 0.41711f
+Cext_133 br vs1 0.529553f
+Cext_134 br pm 0.000550977f
+Cext_135 br g7 0.0192063f
+Cext_136 br re 3.56272f
+Cext_137 br sn 0.1516f
+Cext_138 br enb 0.201085f
+Cext_139 br pg 0.118165f
+Cext_140 br en 0.110603f
+Cext_141 br s2 0.0114471f
+Cext_142 br rfin 0.0211399f
+Cext_143 br vcc 2.32107f
+Cext_144 br vss 15.9258f
+Cext_145 e c1 16.1373f
+Cext_146 e bc 0.143082f
+Cext_147 e c2 0.115268f
+Cext_148 e vss 15.0849f
+Cext_149 eni vd2 2.43807f
+Cext_150 eni bc 0.00640613f
+Cext_151 eni en2 0.713508f
+Cext_152 eni nb 0.194198f
+Cext_153 eni vf 0.0930381f
+Cext_154 eni re 1.56273f
+Cext_155 eni sn 0.171208f
+Cext_156 eni enb 1.9936f
+Cext_157 eni pg 0.125435f
+Cext_158 eni en 0.211855f
+Cext_159 eni rfin 0.0246496f
+Cext_160 eni vcc 0.875676f
+Cext_161 eni vss 9.37919f
+Cext_162 c1 bc 12.6588f
+Cext_163 c1 c2 7.27192f
+Cext_164 c1 n55 0.0048631f
+Cext_165 c1 n56 0.00957482f
+Cext_166 c1 n57 0.0149625f
+Cext_167 c1 en2 0.000253529f
+Cext_168 c1 sg 0.0541056f
+Cext_169 c1 vss 21.7758f
+Cext_170 vd2 vf 1.95872f
+Cext_171 vd2 rfin 1.10533f
+Cext_172 vd2 vcc 0.0941682f
+Cext_173 vd2 vss 109.615f
+Cext_174 n5 rfin 0.00942024f
+Cext_175 n5 vcc 0.2277f
+Cext_176 n5 vss 11.1308f
+Cext_177 bc c2 7.43753f
+Cext_178 bc en2 0.0968132f
+Cext_179 bc nb 0.0677191f
+Cext_180 bc vf 0.145946f
+Cext_181 bc g7 0.000656539f
+Cext_182 bc pg 0.228206f
+Cext_183 bc en 0.0219082f
+Cext_184 bc s2 0.814111f
+Cext_185 bc rfin 4.39157f
+Cext_186 bc vcc 4.25963f
+Cext_187 bc vss 22.2561f
+Cext_188 c2 n55 0.00873018f
+Cext_189 c2 n56 0.00123907f
+Cext_190 c2 n57 0.000450325f
+Cext_191 c2 en2 0.250709f
+Cext_192 c2 sg 0.404593f
+Cext_193 c2 nb 0.0581291f
+Cext_194 c2 vf 2.22378f
+Cext_195 c2 n64 0.00190273f
+Cext_196 c2 zm 0.493925f
+Cext_197 c2 nn 0.0858568f
+Cext_198 c2 vs1 0.146445f
+Cext_199 c2 pm 0.0443122f
+Cext_200 c2 g7 0.00655562f
+Cext_201 c2 pg 0.0292938f
+Cext_202 c2 s2 7.07501f
+Cext_203 c2 rfout 0.0426633f
+Cext_204 c2 vcc 5.86982f
+Cext_205 c2 vss 26.4537f
+Cext_206 n55 n56 0.0135467f
+Cext_207 n55 sg 0.0564277f
+Cext_208 n55 vf 0.000218834f
+Cext_209 n55 zm 0.00252917f
+Cext_210 n55 vss 0.355791f
+Cext_211 n56 n57 0.0135467f
+Cext_212 n56 sg 0.051425f
+Cext_213 n56 vf 0.000437669f
+Cext_214 n56 zm 0.00249293f
+Cext_215 n56 vss 0.336856f
+Cext_216 n57 sg 0.0658243f
+Cext_217 n57 vf 0.000437669f
+Cext_218 n57 zm 0.00252917f
+Cext_219 n57 vss 0.334759f
+Cext_220 en2 sg 0.049244f
+Cext_221 en2 nb 0.690157f
+Cext_222 en2 vf 8.21587f
+Cext_223 en2 zm 0.465736f
+Cext_224 en2 vs1 0.00223037f
+Cext_225 en2 pm 0.194476f
+Cext_226 en2 n74 0.000515243f
+Cext_227 en2 g7 0.805888f
+Cext_228 en2 re 0.182056f
+Cext_229 en2 sn 0.794406f
+Cext_230 en2 enb 1.1072f
+Cext_231 en2 pg 0.462517f
+Cext_232 en2 en 0.122807f
+Cext_233 en2 s2 0.0722551f
+Cext_234 en2 vcc 4.17631f
+Cext_235 en2 vss 5.84693f
+Cext_236 sg vf 0.00702198f
+Cext_237 sg zm 0.0191654f
+Cext_238 sg vss 1.63581f
+Cext_239 n6 n7 0.0122214f
+Cext_240 n6 vss 0.386074f
+Cext_241 nb vf 1.04337f
+Cext_242 nb zm 0.00342516f
+Cext_243 nb nn 0.043429f
+Cext_244 nb vs1 0.0836422f
+Cext_245 nb g7 0.100292f
+Cext_246 nb re 1.2902f
+Cext_247 nb sn 0.180474f
+Cext_248 nb enb 0.244876f
+Cext_249 nb pg 1.13673f
+Cext_250 nb en 0.139331f
+Cext_251 nb s2 0.00544526f
+Cext_252 nb vcc 0.391056f
+Cext_253 nb vss 8.4644f
+Cext_254 vf n64 0.00152388f
+Cext_255 vf zm 3.09847f
+Cext_256 vf nn 0.0446178f
+Cext_257 vf vs1 0.660795f
+Cext_258 vf pm 0.860991f
+Cext_259 vf n72 0.000193699f
+Cext_260 vf g7 14.0638f
+Cext_261 vf re 0.256766f
+Cext_262 vf sn 0.0507956f
+Cext_263 vf enb 0.15653f
+Cext_264 vf pg 6.87873f
+Cext_265 vf en 0.110963f
+Cext_266 vf s2 0.0313738f
+Cext_267 vf rfin 0.0252973f
+Cext_268 vf vcc 25.2909f
+Cext_269 vf vss 12.2744f
+Cext_270 n64 zm 0.0395738f
+Cext_271 n64 vss 0.371312f
+Cext_272 zm nn 0.0408908f
+Cext_273 zm vs1 0.143751f
+Cext_274 zm pm 0.797952f
+Cext_275 zm n72 0.0347243f
+Cext_276 zm n73 0.0352483f
+Cext_277 zm n74 0.03927f
+Cext_278 zm g7 0.561447f
+Cext_279 zm vcc 6.37665f
+Cext_280 zm vss 6.94018f
+Cext_281 nn vs1 0.665933f
+Cext_282 nn pm 0.142716f
+Cext_283 nn g7 0.00194991f
+Cext_284 nn vcc 0.041211f
+Cext_285 nn vss 1.67433f
+Cext_286 vs1 pm 0.119631f
+Cext_287 vs1 n72 0.00386715f
+Cext_288 vs1 n73 0.001047f
+Cext_289 vs1 g7 0.0214711f
+Cext_290 vs1 pg 0.00124911f
+Cext_291 vs1 vcc 0.100468f
+Cext_292 vs1 vss 1.00197f
+Cext_293 n7 n8 0.0122214f
+Cext_294 n7 vss 0.385353f
+Cext_295 pm n72 0.0102891f
+Cext_296 pm n73 0.0167888f
+Cext_297 pm g7 0.510358f
+Cext_298 pm s2 0.0153516f
+Cext_299 pm vcc 2.51196f
+Cext_300 pm vss 1.20858f
+Cext_301 n72 n73 0.0135467f
+Cext_302 n72 g7 0.0519155f
+Cext_303 n72 vcc 0.00707007f
+Cext_304 n72 vss 0.303319f
+Cext_305 n73 n74 0.0135467f
+Cext_306 n73 g7 0.0379649f
+Cext_307 n73 vcc 0.00359279f
+Cext_308 n73 vss 0.304319f
+Cext_309 n74 g7 0.0501053f
+Cext_310 n74 vcc 0.00359279f
+Cext_311 n74 vss 0.306581f
+Cext_312 n8 n9 0.0122214f
+Cext_313 n8 vss 0.385232f
+Cext_314 g7 pg 0.00218552f
+Cext_315 g7 s2 0.0172147f
+Cext_316 g7 vcc 18.202f
+Cext_317 g7 vss 2.41703f
+Cext_318 re sn 0.140993f
+Cext_319 re enb 0.211452f
+Cext_320 re pg 0.133671f
+Cext_321 re en 0.124001f
+Cext_322 re vcc 0.101297f
+Cext_323 re vss 6.67062f
+Cext_324 sn enb 2.09769f
+Cext_325 sn pg 0.453227f
+Cext_326 sn vcc 0.191759f
+Cext_327 sn vss 3.45824f
+Cext_328 enb pg 0.813673f
+Cext_329 enb en 0.0590555f
+Cext_330 enb vcc 1.24509f
+Cext_331 enb vss 5.3457f
+Cext_332 pg en 0.131606f
+Cext_333 pg s2 0.0816179f
+Cext_334 pg vcc 13.1391f
+Cext_335 pg vss 9.57729f
+Cext_336 n9 vss 0.385232f
+Cext_337 en vcc 24.9306f
+Cext_338 en vss 137.427f
+Cext_339 s2 rfout 4.96597f
+Cext_340 s2 vcc 9.75088f
+Cext_341 s2 vss 25.7458f
+Cext_342 rfin vcc 18.2849f
+Cext_343 rfin vss 88.9523f
+Cext_344 rfout vcc 20.6801f
+Cext_345 rfout vss 98.4991f
+Cext_346 vcc vss 523.363f
+Rtie0 c2 c2_coil 1m
+Rtie1 e e_coil 1m
+Rtie2 s2 s2_coil 1m
+Xdec_vd1 vss vd1g vss vss sg13_hv_nmos w=10u l=2.5u ng=1 m=168
+Rdx_vd1 vd1 vd1g 1.393
+Xdec_vd2 vss vd2g vss vss sg13_hv_nmos w=10u l=2.5u ng=1 m=56
+Rdx_vd2 vd2 vd2g 4.179
+* Load coils and emitter inductor, fitted to a 3D full-wave EM simulation
+L1a c2_coil l1a 1.3653e-08
+R1a l1a l1b 24.015 tc1=3.8e-3
+L1s l1b vcc 6.2793e-10
+R1s l1b vcc 14.894 tc1=3.8e-3
+L2a s2_coil l2a 2.7272e-09
+R2a l2a l2b 8.1998 tc1=3.8e-3
+L2s l2b vss 3.0104e-09
+R2s l2b vss 900 tc1=3.8e-3
+K12 L1a L2a 0.59839
+KE1 L1a LE 0.0027
+KE2 L2a LE 0.0024
+C1a c2_coil c1r 5.324e-14
+R1c c1r vss 20.5
+C2a s2_coil c2r 3.408e-14
+R2c c2r vss 68.26
+LE e_coil lem 1.02e-09
+RE lem vss 1.43 tc1=3.8e-3
+.ends oa_gnss_lna
